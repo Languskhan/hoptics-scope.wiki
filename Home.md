@@ -27,20 +27,20 @@ If the upload page says "Network error", wait a minute and refresh. On a Pi Zero
 ## Command Deck
 Your repeater at a glance: name, mode, uptime, packets heard and forwarded, neighbours, and how many you hear directly.
 
-- **Every tile can be tapped.** It opens a larger chart with 1h, 6h, 24h and 7d ranges, plus average, peak and low.
+- **Tap a tile** to open a larger chart with 1h, 6h, 24h and 7d ranges, plus average, peak and low. (The Neighbours tile opens the map instead.)
 - **RF line:** shows whether the noise floor is Normal, Raised or Noisy. It compares against your radio's own usual quiet level this week, so boards with a receive amplifier (Station G2/G3) are judged fairly. Tap **Why it matters** for the full chart.
 - **Packet mix:** tap a bar to jump to Live Traffic filtered to that packet type.
 - **Why packets were dropped:** tap a reason for a plain explanation. Most drops are healthy (duplicates already sent).
 - **Pi health:** CPU, memory and temperature. Tap for the System page.
 
 ## Scope & Nodes: the Doppler map
-- **Zoom:** scroll wheel, pinch, or the + and - buttons. **FIT** shows all your neighbours.
+- **Zoom:** scroll wheel, pinch, or the + and - buttons. **FIT** zooms to your neighbours within about 250 miles.
 - **Move:** drag the map.
-- **Colours:** green = strong signal (0 dB SNR or better), amber = fair, red = weak, grey = only heard through other repeaters. Diamonds are repeaters; a halo means you hear that node directly.
+- **Colours:** green = strong signal (0 dB SNR or better), amber = fair, red = weak, grey = no signal reading for that node. Only neighbours that share a location appear on the map; the table below lists all of them. Diamonds are repeaters; a halo means you hear that node directly.
 - **Live packets:** each packet travels its real path as a LoRa chirp. Its shape comes from your radio settings (spreading factor, bandwidth, coding rate) and its speed from its real airtime. Each relay ripples as it passes the packet on. Adverts send out amber rings.
 - **Dotted trails** are likely routes: the packet's short hop code matched more than one repeater, so Scope picked the closest.
 - **Faded packets** were ignored by your repeater (duplicates or dropped).
-- **Tap a node** for link quality, distance and bearing, first and last heard, and buttons to Message it or show its packets.
+- **Tap a node** for link quality, distance and bearing, first and last heard, and a button to show its packets. A **Message** button also appears when Chat is connected and that node is one of your contacts.
 - The table under the map sorts by any column; tap a row for the same details.
 
 ## Live Traffic
@@ -68,7 +68,7 @@ Channel messages never get receipts in MeshCore, so for those the repeat count i
 2. The service checks the National Weather Service for your exact spot and USGS for earthquakes in your radius (last 6 hours) every 5 minutes.
 3. A new alert pops up on any Scope page, ready to send for 45 seconds.
 4. **Nothing is sent automatically.** Press **Send to #alert** to post it on the mesh, **Details** to read the full alert first, or **Dismiss**.
-5. Sending goes straight through openHop, so you don't need Chat connected and your phone app keeps its link.
+5. Sending goes straight through openHop, so you don't need Chat connected and your phone app keeps its link. (Built in v0.3.1; not yet confirmed with a real send on a live repeater, so please report how it goes.)
 
 Power-outage alerts are not included, because the utilities don't offer a simple public feed.
 
@@ -78,7 +78,7 @@ Power-outage alerts are not included, because the utilities don't offer a simple
 - **Street map:** off by default. When on, map pictures load from OpenStreetMap. When off, Scope loads nothing from the internet.
 
 ## Security
-- Scope uses your openHop dashboard login; nobody without it can see anything.
+- Scope uses your openHop dashboard login. The page itself loads for anyone who can reach your repeater, but it shows no data and can do nothing without that login.
 - The alerts service opens no network port. It writes results where only signed-in openHop users can read them.
 - Mesh names and messages are always shown as plain text, never run as code.
 - Scope can only chat, read contacts and channels, advert and trace. It cannot export keys, reboot, or change radio settings.
