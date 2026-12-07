@@ -3,6 +3,7 @@
 Hoptics Scope is a command deck for your openHop MeshCore repeater, made by Bluffs. It runs in your browser from your repeater, so there is nothing to install on your phone or PC.
 
 ## Contents
+- [Requirements](#requirements)
 - [Install](#install)
 - [Command Deck](#command-deck)
 - [Scope & Nodes: the Doppler map](#scope--nodes-the-doppler-map)
@@ -12,6 +13,12 @@ Hoptics Scope is a command deck for your openHop MeshCore repeater, made by Bluf
 - [Settings](#settings)
 - [Security](#security)
 - [Troubleshooting](#troubleshooting)
+
+## Requirements
+- An openHop Repeater with the Plugins page (**System > Plugins**).
+- Your repeater's location set in openHop (needed for the map, distances and alerts).
+- A companion set up in openHop (needed for Chat and Message Detective).
+- Internet on the Pi (for weather and earthquake alerts), and in your browser only if you turn on the street map.
 
 ## Install
 1. Download the latest `.whl` file from [Releases](https://github.com/Languskhan/hoptics-scope/releases).
@@ -65,8 +72,8 @@ Channel messages never get receipts in MeshCore, so for those the repeat count i
 
 ## Alerts desk
 1. Open **Alerts**, press **Use repeater location**, adjust the quake radius, minimum magnitude and channel (default `#alert`), then **Save**.
-2. The service checks the National Weather Service for your exact spot and USGS for earthquakes in your radius (last 6 hours) every 5 minutes.
-3. A new alert pops up on any Scope page, ready to send for 45 seconds.
+2. The service checks the National Weather Service for your exact spot and USGS for earthquakes in your radius (last 6 hours) every 5 minutes. If a check fails (for example no internet), it waits longer before trying again and shows the error on the Alerts page.
+3. A new alert pops up on any Scope page that is open, ready to send for 45 seconds. After that it is marked as seen, and it stays listed on the Alerts page while it is active.
 4. **Nothing is sent automatically.** Press **Send to #alert** to post it on the mesh, **Details** to read the full alert first, or **Dismiss**.
 5. Sending goes straight through openHop, so you don't need Chat connected and your phone app keeps its link. (Built in v0.3.1; not yet confirmed with a real send on a live repeater, so please report how it goes.)
 
@@ -81,7 +88,7 @@ Power-outage alerts are not included, because the utilities don't offer a simple
 - Scope uses your openHop dashboard login. The page itself loads for anyone who can reach your repeater, but it shows no data and can do nothing without that login.
 - The alerts service opens no network port. It writes results where only signed-in openHop users can read them.
 - Mesh names and messages are always shown as plain text, never run as code.
-- Scope can only chat, read contacts and channels, advert and trace. It cannot export keys, reboot, or change radio settings.
+- The only companion commands Scope will send are for chat, contacts, channels, device time and stats, adverts, traces and resetting a route. It cannot export keys, reboot, or change radio settings through the companion.
 - Recommended: set your companion's `bind_address` to `127.0.0.1` in openHop so devices on your Wi-Fi can't reach its unauthenticated port. Scope keeps working.
 
 ## Troubleshooting
